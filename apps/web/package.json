@@ -12,7 +12,8 @@
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@nm/schema": "*"
+    "@nm/schema": "*",
+    "firebase": "^12.0.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

@@ -1,0 +1,2 @@
+import type {MeasureText} from '@nm/schema';
+export async function browserMeasure(family:string):Promise<MeasureText>{if(document.fonts){await Promise.all([400,500,600,700,800].map(weight=>document.fonts.load(weight+' 32px '+JSON.stringify(family),'한글 ABC 123').catch(()=>[])));await document.fonts.ready;}const ctx=document.createElement('canvas').getContext('2d');if(!ctx)throw Error('텍스트 측정 환경을 사용할 수 없습니다.');return (value,size,weight,font)=>{ctx.font=weight+' '+size+'px '+JSON.stringify(font)+', Arial, sans-serif';return ctx.measureText(value).width;};}

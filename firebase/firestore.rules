@@ -14,6 +14,16 @@ service cloud.firestore {
       && (!('status' in d) || d.status in ['draft','review'])
       && (!('attachmentNames' in d) || (d.attachmentNames is list && d.attachmentNames.size() <= 100));
    }
+   match /data/product {
+    allow read, delete: if owner();
+    allow create, update: if owner() && request.resource.data.keys().hasOnly(['version','products','rows','options','copyMode','analysis','updatedAt'])
+      && request.resource.data.version == 1
+      && request.resource.data.products is list && request.resource.data.products.size() > 0 && request.resource.data.products.size() <= 30
+      && request.resource.data.rows is list && request.resource.data.rows.size() <= 300
+      && request.resource.data.options is list && request.resource.data.options.size() <= 100
+      && request.resource.data.copyMode in ['original','ai','mixed']
+      && request.resource.data.updatedAt is string;
+   }
    allow read, delete: if owner();
    allow create, update: if owner() && valid();
   }

@@ -45,7 +45,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [x] P11 가격 및 옵션 계산
 - [x] P12 캠페인 데이터 및 디자인 토큰
 - [x] P13 스타일 및 인스타 피드 프리셋
-- [ ] P14 썸네일 및 피드 레이아웃
+- [x] P14 썸네일 및 피드 레이아웃
 - [ ] P15 상세페이지 기획
 - [ ] P16 상세페이지 모듈
 - [ ] P17 자동 레이아웃 및 줄바꿈
@@ -63,7 +63,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P13 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P14 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. AI 텍스트/PDF/이미지 분석 코드 추가 (실제 API 검증 필요). Office 문서 분석은 미구현. 첨부 파일 업로드는 Firebase 설정 후 이용 가능.
@@ -85,3 +85,5 @@ AI 분석 설정: [docs/analysis.md](docs/analysis.md).
 캠페인 데이터 및 디자인 토큰: [docs/campaign-tokens.md](docs/campaign-tokens.md).
 
 스타일 및 인스타 피드 프리셋: [docs/feed-presets.md](docs/feed-presets.md). 6개 스타일, 18개 레이아웃 정의 및 도식 미리보기.
+
+피드 및 썸네일 디자인 엔진: [docs/feed-engine.md](docs/feed-engine.md). 원본 이미지 직접 선택, 레이어 미리보기 및 JSON 출력 코드. 실제 빌드 및 Figma 가져오기 미검증.

@@ -1,4 +1,4 @@
-export const OUTPUTS=['상세페이지','제품 썸네일','마케팅 카피 및 후킹','가격 및 옵션 디자인','제품 연출 이미지','인스타그램 피드 캠페인'];
+export const OUTPUTS=['상세페이지','제품 썸네일','마케팅 카피 및 후킹','가격 및 옵션 디자인','제공 이미지 배치','인스타그램 피드 캠페인'];
 export type Draft={id:string;name:string;brief:string;links:string;outputs:string[];attachmentNames?:string[];status?:'draft'|'review';createdAt:string;updatedAt:string};
 const KEY='nm.projects.v1';
 export function readProjects():Draft[]{const raw=localStorage.getItem(KEY);if(!raw)return [];const data:unknown=JSON.parse(raw);if(!Array.isArray(data)||!data.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&typeof p.brief==='string'&&typeof p.links==='string'&&Array.isArray(p.outputs)&&p.outputs.every((o:unknown)=>typeof o==='string')&&typeof p.createdAt==='string'&&typeof p.updatedAt==='string'))throw new Error('저장된 프로젝트 형식을 확인할 수 없습니다.');return data;}

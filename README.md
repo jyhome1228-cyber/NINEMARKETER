@@ -47,7 +47,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [x] P13 스타일 및 인스타 피드 프리셋
 - [x] P14 썸네일 및 피드 레이아웃
 - [x] P15 상세페이지 기획
-- [ ] P16 상세페이지 모듈
+- [x] P16 상세페이지 모듈
 - [ ] P17 자동 레이아웃 및 줄바꿈
 - [ ] P18 제품 원본 고정 합성
 - [ ] P19 AI 연출 이미지
@@ -63,7 +63,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P15 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P16 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. AI 텍스트/PDF/이미지 분석 코드 추가 (실제 API 검증 필요). Office 문서 분석은 미구현. 첨부 파일 업로드는 Firebase 설정 후 이용 가능.
@@ -89,3 +89,5 @@ AI 분석 설정: [docs/analysis.md](docs/analysis.md).
 피드 및 썸네일 디자인 엔진: [docs/feed-engine.md](docs/feed-engine.md). 원본 이미지 직접 선택, 레이어 미리보기 및 JSON 출력 코드. 실제 빌드 및 Figma 가져오기 미검증.
 
 상세페이지 스토리텔링: [docs/detail-plan.md](docs/detail-plan.md). AI 및 원본 기획, 섹션 편집, 저장 및 JSON 출력 코드. 실제 디자인 렌더링은 P16.
+
+상세페이지 디자인 모듈: [docs/detail-engine.md](docs/detail-engine.md). 14개 모듈, 28개 조합, 가변 높이 레이아웃 및 JSON 출력 코드. 빌드 및 실제 렌더링 검증 대기.

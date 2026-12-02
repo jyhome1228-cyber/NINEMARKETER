@@ -9,7 +9,7 @@ service cloud.firestore {
       && d.id == id && d.name is string && d.name.size() <= 200
       && d.brief is string && d.brief.size() <= 300000
       && d.links is string && d.links.size() <= 20000
-      && d.outputs is list && d.outputs.size() <= 5
+      && d.outputs is list && d.outputs.size() <= 6
       && d.createdAt is string && d.updatedAt is string
       && (!('status' in d) || d.status in ['draft','review'])
       && (!('attachmentNames' in d) || (d.attachmentNames is list && d.attachmentNames.size() <= 100));

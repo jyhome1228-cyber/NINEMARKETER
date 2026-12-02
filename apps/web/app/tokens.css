@@ -1,0 +1,9 @@
+:root {
+ --ink:#161616; --muted:#595959; --paper:#fff; --surface:#f6f6f6; --line:#dedede; --control-line:#888; --focus:#2459a9;
+ --success:#246344; --warning:#895a09; --danger:#a52a2a;
+ --font: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+ --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px;
+ --shell:1440px; --gutter:32px; --header:64px; --sidebar:232px; --radius:4px;
+ --text-sm:13px; --text-base:15px; --text-lg:20px; --text-xl:28px; --text-hero:clamp(32px,4vw,48px);
+}
+@media(max-width:760px){:root{--gutter:20px;--header:56px;}}

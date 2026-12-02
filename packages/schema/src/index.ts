@@ -19,3 +19,5 @@ export * from './campaign';
 export * from './presets';
 
 export * from './feed-engine';
+
+export * from './detail-engine';

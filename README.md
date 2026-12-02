@@ -11,6 +11,7 @@ NINEWORKS 내부 실무용 AI 디자인 워크스페이스에서 시작하여 Sa
 - Hook Generator: 후킹 및 카피, 판매 전략
 - Pricing Studio: 정수 기반 가격·옵션·단가·절약 금액 계산
 - Thumbnail Studio: 채널별 규격과 정책에 따른 썸네일
+- Instagram Campaign Studio: 캠페인 기획, 오픈·이벤트·가격·제품 소개 피드 시리즈
 - Detail Studio: 섹션 단위 상세페이지 기획·생성
 - Image Studio: 제품 원본 고정, 배경 및 그림자 별도 합성
 - Template Library: 디자인 프리셋, 기존 작업물 재활용
@@ -40,11 +41,11 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [x] P07 문서 및 이미지 분석
 - [x] P08 상품 데이터 구조화
 - [x] P09 누락 및 충돌 검증
-- [ ] P10 마케팅 전략 및 후킹
+- [x] P10 마케팅 전략 및 후킹
 - [ ] P11 가격 및 옵션 계산
-- [ ] P12 디자인 토큰
-- [ ] P13 스타일 프리셋
-- [ ] P14 썸네일 레이아웃
+- [ ] P12 캠페인 데이터 및 디자인 토큰
+- [ ] P13 스타일 및 인스타 피드 프리셋
+- [ ] P14 썸네일 및 피드 레이아웃
 - [ ] P15 상세페이지 기획
 - [ ] P16 상세페이지 모듈
 - [ ] P17 자동 레이아웃 및 줄바꿈
@@ -62,7 +63,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P09 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P10 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. AI 텍스트/PDF/이미지 분석 코드 추가 (실제 API 검증 필요). Office 문서 분석은 미구현. 첨부 파일 업로드는 Firebase 설정 후 이용 가능.
@@ -76,3 +77,5 @@ AI 분석 설정: [docs/analysis.md](docs/analysis.md).
 상품 정보 정리: [docs/product-data.md](docs/product-data.md).
 
 제작 전 정보 검증: [docs/product-checks.md](docs/product-checks.md).
+
+인스타 캠페인 명세: [docs/instagram-campaign.md](docs/instagram-campaign.md). P10은 기획 초안 및 JSON 다운로드 코드이며 디자인 생성과 실서버 검증은 대기.

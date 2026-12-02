@@ -1,3 +1,4 @@
+import {calculateOffer} from './pricing';
 import {labels,validateProductData,type ProductData} from './product-data';
 export type Issue={level:'block'|'review'|'info';code:string;message:string;productId?:string;rowIds?:string[]};
 const norm=(s:string)=>s.normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();
@@ -15,7 +16,7 @@ if(/식품|음료|요거트|건강기능/.test(cat)&&!has('ingredient'))add('rev
 if(/화장품|스킨케어|샴푸/.test(cat)&&!has('ingredient'))add('review','category-cosmetic',p.name+': 전성분 자료 확인',p.id);
 if(/식품|음료|건강기능|화장품|스킨케어/.test(cat))add('review','label-check',p.name+': 카테고리별 법정 표시사항은 별도 확인 필요',p.id);
 const required=confirmed.filter(r=>r.category==='required_copy');const forbidden=confirmed.filter(r=>r.category==='restriction');for(const r of required)for(const f of forbidden)if(norm(f.value)&&norm(r.value).includes(norm(f.value)))add('block','copy-conflict',p.name+': 필수 문구와 제한 문구가 겹칩니다.',p.id,[r.id,f.id]);
-const options=d.options.filter(o=>o.productId===p.id&&o.status!=='rejected');const prices=new Map<string,number>();for(const o of options){if(o.status!=='verified')add('review','option-review',p.name+': '+(o.label||'미입력 옵션')+' 검토 필요',p.id);if(o.quantity===null||o.priceKRW===null||!o.label.trim())add('block','option-incomplete',p.name+': 옵션명·수량·판매가 누락',p.id);if(o.priceKRW===0)add('review','zero-price',p.name+': 무료 옵션인지 확인',p.id);
+const options=d.options.filter(o=>o.productId===p.id&&o.status!=='rejected');const prices=new Map<string,number>();for(const o of options){if(o.status!=='verified')add('review','option-review',p.name+': '+(o.label||'미입력 옵션')+' 검토 필요',p.id);if(o.quantity===null||o.priceKRW===null||!o.label.trim())add('block','option-incomplete',p.name+': 옵션명·수량·판매가 누락',p.id);try{calculateOffer(o.quantity,o.priceKRW,o.terms)}catch(e){add('block','offer-invalid',p.name+': '+(e instanceof Error?e.message:'구성 계산 오류'),p.id);}if(o.priceKRW===0)add('review','zero-price',p.name+': 무료 옵션인지 확인',p.id);
 if(o.sourceRowIds.some(id=>!confirmed.some(r=>r.id===id&&['price','option'].includes(r.category))))add('block','option-evidence',p.name+': 옵션 근거가 미확정이거나 다른 상품에 연결됨',p.id,o.sourceRowIds);
 if(!o.sourceRowIds.length)add('review','option-no-evidence',p.name+': 옵션 가격 근거 미연결',p.id);
 const k=norm(o.label)+':'+o.quantity;if(o.priceKRW!==null&&o.label.trim()){if(prices.has(k)&&prices.get(k)!==o.priceKRW)add('block','price-conflict',p.name+': 동일 옵션의 판매가 불일치',p.id);prices.set(k,o.priceKRW);}}

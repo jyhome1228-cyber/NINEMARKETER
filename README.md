@@ -33,7 +33,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 ## Roadmap
 - [x] P01 프로젝트 초기화
 - [x] P02 디자인 시스템
-- [ ] P03 랜딩페이지
+- [x] P03 랜딩페이지
 - [ ] P04 대시보드 및 프로젝트 관리
 - [ ] P05 Firebase 연동
 - [ ] P06 통합 자료 업로드
@@ -62,7 +62,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P02 코드 반영. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P03 코드 반영. 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. 실제 AI 및 파일 업로드는 아직 미구현.

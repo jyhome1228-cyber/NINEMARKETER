@@ -6,4 +6,4 @@ export function writeProjects(items:Draft[]){localStorage.setItem(KEY,JSON.strin
 export function newDraft(name='새 프로젝트'):Draft{const now=new Date().toISOString();return {id:crypto.randomUUID(),name,brief:'',links:'',outputs:OUTPUTS.slice(0,4),createdAt:now,updatedAt:now};}
 export function saveDraft(draft:Draft){const items=readProjects();const next={...draft,updatedAt:new Date().toISOString()};writeProjects([next,...items.filter(p=>p.id!==draft.id)]);return next;}
 export function duplicateDraft(id:string){const source=readProjects().find(p=>p.id===id);if(!source)throw new Error('프로젝트를 찾을 수 없습니다.');return saveDraft({...source,...newDraft(source.name+' 복사본'),brief:source.brief,links:source.links,outputs:[...source.outputs],status:'draft'});}
-export function deleteDraft(id:string){writeProjects(readProjects().filter(p=>p.id!==id));}
+export function deleteDraft(id:string){writeProjects(readProjects().filter(p=>p.id!==id));localStorage.removeItem('nm.product.v1.'+id);}

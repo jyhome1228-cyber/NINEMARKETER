@@ -14,6 +14,18 @@ service cloud.firestore {
       && (!('status' in d) || d.status in ['draft','review'])
       && (!('attachmentNames' in d) || (d.attachmentNames is list && d.attachmentNames.size() <= 100));
    }
+   match /data/detail {
+    allow read, delete: if owner();
+    allow create, update: if owner() && exists(/databases/$(database)/documents/users/$(uid)/projects/$(id))
+      && request.resource.data.keys().hasAll(['version','productId','productUpdatedAt','direction','sections','warnings','updatedAt'])
+      && request.resource.data.keys().hasOnly(['version','productId','productUpdatedAt','direction','sections','warnings','updatedAt'])
+      && request.resource.data.version == 1
+      && request.resource.data.productId is string
+      && request.resource.data.productUpdatedAt is string
+      && request.resource.data.direction in ['emotion','problem','function','premium']
+      && request.resource.data.sections is list && request.resource.data.sections.size() <= 24
+      && request.resource.data.warnings is list && request.resource.data.updatedAt is string;
+   }
    match /data/campaign {
     allow read, delete: if owner();
     allow create, update: if owner() && exists(/databases/$(database)/documents/users/$(uid)/projects/$(id))

@@ -13,7 +13,9 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "@nm/schema": "*",
-    "firebase": "^12.0.0"
+    "firebase": "^12.0.0",
+    "firebase-admin": "^13.0.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

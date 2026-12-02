@@ -1,0 +1,17 @@
+{
+  "name": "ninemarketer",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @nm/web",
+    "build": "npm run build -w @nm/web",
+    "typecheck": "npm run typecheck -w @nm/web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

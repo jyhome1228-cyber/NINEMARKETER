@@ -1,0 +1,2 @@
+# P04 Project management
+/workspace provides browser-local CRUD, duplicate, search, filter, timestamps and project-bound brief editing. No fake AI progress. Local storage is not encrypted, synced or user isolated. Only nonconfidential test data should be used. Selected file bytes and names are not persisted in P04; reselect after navigation. Firebase, authentication and real uploads follow P05/P06. Browser and build QA pending.

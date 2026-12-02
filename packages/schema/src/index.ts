@@ -13,3 +13,5 @@ export type DesignNode = {id:string; name:string; bounds:Bounds} & (
 );
 export type DesignDocument = {schemaVersion:typeof SCHEMA_VERSION; id:string; name:string; assets:Asset[]; root:DesignNode};
 export type Project = {id:string; ownerId:string; name:string; product:Product; documents:DesignDocument[]};
+
+export * from './campaign';

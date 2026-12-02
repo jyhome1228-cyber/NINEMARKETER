@@ -9,3 +9,5 @@ export async function listAttachments(uid:string,project:string):Promise<Attachm
 export async function uploadAttachment(uid:string,project:string,file:File,kind:string,onProgress:(p:number)=>void){const type=fileType(file);const id=crypto.randomUUID();const task=uploadBytesResumable(ref(base(uid,project),id),file,{contentType:type,customMetadata:{originalName:file.name,kind}});await new Promise<void>((resolve,reject)=>task.on('state_changed',s=>onProgress(Math.round(s.bytesTransferred/s.totalBytes*100)),reject,resolve));return id;}
 export function removeAttachment(uid:string,project:string,id:string){return deleteObject(ref(base(uid,project),id));}
 export async function downloadAttachment(uid:string,project:string,item:Attachment){const blob=await getBlob(ref(base(uid,project),item.id),MAX_FILE);const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=item.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+export function readAttachmentBlob(uid:string,project:string,id:string){if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))throw Error('이미지 ID 오류');return getBlob(ref(base(uid,project),id),MAX_FILE);}

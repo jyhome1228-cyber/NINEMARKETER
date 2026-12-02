@@ -4,7 +4,7 @@ import {FORMATS,validateTokens,contrast,type DesignTokens} from './campaign';
 import {resolvePreset,type PresetSelection,type PostKind} from './presets';
 export type FeedCopy={type:PostKind;headline:string;body:string;footer:string;sourceIds:string[]};
 export type FeedOffer={id:string;label:string;quantity:number;paid:number|null;bonus:number;bundleLabel:string;priceKRW:number;referenceKRW:number|null;discountPercent:number|null;shippingKRW:number|null;remoteExtraKRW:number|null;gift:string;note:string};
-export type FeedInput={post:FeedCopy;tokens:DesignTokens;selection:PresetSelection;product?:Asset;gift?:Asset;logo?:Asset;brand:string;offers:FeedOffer[];mandatory:string[];id:string;measure?:MeasureText};
+export type FeedInput={post:FeedCopy;tokens:DesignTokens;selection:PresetSelection;product?:Asset;gift?:Asset;logo?:Asset;background?:Asset;brand:string;offers:FeedOffer[];mandatory:string[];id:string;measure?:MeasureText};
 export type FeedResult={document:DesignDocument;warnings:string[]};
 const won=(n:number)=>n.toLocaleString('ko-KR')+'원';
 export function buildFeed(input:FeedInput):FeedResult{
@@ -13,7 +13,7 @@ function rect(name:string,bounds:Bounds,fill:string){nodes.push({id:id(),name,ki
 function text(name:string,value:string,bounds:Bounds,size:number,weight=400,color=fg,align:'left'|'center'='center',decoration?:'line-through'){if(!value.trim())return;const fit=fitText(value,bounds.width,bounds.height,size,Math.min(size,name==='Headline'?32:20),weight,t.fontFamily,1.25,input.measure);if(fit.overflow)warnings.push(name+' 글자 넘침: 문구 또는 규격 조정 필요');nodes.push({id:id(),name,kind:'text',text:value,bounds,fontFamily:t.fontFamily,fontSize:fit.size,fontWeight:weight,color,align,lineHeight:1.25,decoration});}
 function image(name:string,asset:Asset|undefined,bounds:Bounds){if(!asset){warnings.push(name+' 원본 이미지 미선택');rect(name+' 영역',bounds,dark?'#646464':'#DDDDDA');return;}nodes.push({id:id(),name,kind:'image',assetId:asset.id,bounds,fit:'contain',locked:true});}
 const logoTop=t.logoPosition==='top-center';const logoH=Math.min(90,Math.round(t.logoWidth*.4));const logoY=logoTop?m:h-m-logoH;const logoX=t.logoPosition==='bottom-left'?m:(w-t.logoWidth)/2;
-rect('Background',box(0,0,w,h),bg);
+rect('Background',box(0,0,w,h),bg);if(input.background)nodes.push({id:id(),name:'Uploaded background',kind:'image',assetId:input.background.id,bounds:box(0,0,w,h),fit:'cover',locked:true});if(input.background)warnings.push('배경 이미지와 텍스트의 대비를 직접 확인하세요.');
 const top=m+(logoTop?logoH+t.spacing:0);const footerHeight=Math.max(100,Math.min(h*.21,(mandatory.length+2)*t.captionSize*2));const end=h-m-(logoTop?0:logoH+t.spacing);const bodyEnd=end-footerHeight-t.spacing;const headH=Math.round((bodyEnd-top)*.22);const isSplit=p.layout==='split'||p.layout==='editorial';const event=p.layout==='event';const compare=post.type==='promotion'||post.type==='price_comparison';const asset=p.assetRole==='gift'?input.gift:input.product;
 if(event){const label=post.type==='first_come'?'EVENT 01':post.type==='gift'?'EVENT 02':'EVENT 03';const labelW=inner*.45;rect('Event label',box((w-labelW)/2,top,labelW,54),accent);text('Event label text',label,box((w-labelW)/2,top,labelW,54),30,700,contrast(accent,'#171717')>=contrast(accent,'#FFFFFF')?'#171717':'#FFFFFF');}
 const titleY=top+(event?64:0);const titleSize=Math.min(t.headlineSize,Math.round(headH*.45));text('Headline',post.headline,box(m,titleY,inner,headH),titleSize,t.headlineWeight,fg,isSplit?'left':'center');
@@ -31,6 +31,6 @@ if(compare&&!offers.length)warnings.push('확정 판매 옵션 없음');
 const footer=[compare&&offers.length?post.body:'',post.footer,...mandatory,...(compare?offers.slice(0,2).map(o=>[o.label,o.shippingKRW===null?'배송비 미확정':o.shippingKRW===0?'기본 배송 무료':'배송비 '+won(o.shippingKRW),o.remoteExtraKRW===null?'':'지역 추가 '+won(o.remoteExtraKRW),o.gift,o.note].filter(Boolean).join(' · ')):[])].filter(Boolean).join('\n');
 text('Footer and required copy',footer,box(m,end-footerHeight,inner,footerHeight),t.captionSize);
 if(input.logo)image('Brand logo',input.logo,box(logoX,logoY,t.logoWidth,logoH));else if(input.brand)text('Brand wordmark',input.brand,box(logoX,logoY,t.logoWidth,logoH),Math.min(t.captionSize,32),600);else warnings.push('브랜드 로고 또는 확인된 브랜드명 없음');
-const assets=[input.product,input.gift,input.logo].filter((a):a is Asset=>!!a).filter((a,i,all)=>all.findIndex(x=>x.id===a.id)===i);
+const assets=[input.product,input.gift,input.logo,input.background].filter((a):a is Asset=>!!a).filter((a,i,all)=>all.findIndex(x=>x.id===a.id)===i);
 return {document:{schemaVersion:'1.0.0',id:input.id,name:p.name,assets,root:{id:input.id+'-root',name:p.name,kind:'frame',bounds:box(0,0,w,h),layout:'absolute',children:nodes}},warnings:[...new Set(warnings)]};
 }

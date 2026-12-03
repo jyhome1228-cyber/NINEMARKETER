@@ -58,12 +58,12 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [x] P24 Figma 플러그인
 - [x] P25 편집 가능 레이어 생성
 - [x] P26 기존 Figma 템플릿 활용
-- [ ] P27 API 비용 관리
+- [x] P27 API 비용 관리
 - [ ] P28 관리자 및 보안
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P26 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P27 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. AI 텍스트/PDF/이미지 분석 코드 추가 (실제 API 검증 필요). Office 문서 분석은 미구현. 첨부 파일 업로드는 Firebase 설정 후 이용 가능.
@@ -109,3 +109,5 @@ Figma 개발 플러그인: [docs/figma-import.md](docs/figma-import.md). 원본 
 P25: Figma 텍스트 부분 강조, 서체 대체, 텍스트 높이 검토, 레이어 ID 및 실패 시 생성 노드 정리 코드. 실제 플러그인 실행 미검증. SVG 및 부분 강조 래스터 출력은 미지원.
 
 기존 Figma 템플릿 활용: [docs/figma-templates.md](docs/figma-templates.md). 프레임 등록, 역할 지정, 전송 파일 기반 복제 및 교체 코드. 중앙 템플릿 라이브러리와 실제 플러그인 실행 검증은 남아 있음.
+
+AI 사용량 관리: [docs/ai-usage.md](docs/ai-usage.md). 4개 API 통합 계량 및 호출 한도, 중복 방지, 프로젝트별 사용량과 설정 단가 기준 추정 비용. 실제 청구 검증 및 빌드 대기.

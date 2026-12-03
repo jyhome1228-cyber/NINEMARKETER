@@ -1,0 +1,7 @@
+# P26 Existing Figma templates
+
+Open the development plugin in an existing Figma Design file. Use Existing Template tab. Select text layers or image rectangles and assign a role: headline, body, footer, price, reference price, discount, bundle, product, gift, logo, background. Then select the containing frame and register it. The slot metadata and template marker live in the Figma file. Select the registered frame, load a NINEMARKETER .nmfigma.json package and choose a source design, confirm, then create a duplicate with replacement content.
+
+Source data is mapped from existing generated layer names and asset kinds. Text is replaced using the template's single font; image rectangles receive original image fills with FIT except background FILL. Slot count must match for texts and for distinct images; a single image can be repeated. Source commercial copy and pricing slots must all be present. Failure removes the duplicate and leaves the original unchanged. Text overflow is reported. Unmarked layers remain unchanged, including stale copy, so manual review is required.
+
+Scope: templates remain in Figma files, not a central cloud library. Existing mixed-font text and instance internals have limitations. Detail-page modules with generic row names do not automatically map all content into slots. No AI-generated photos, no external network, no template migration or Figma publishing. Actual runtime and visual verification pending.

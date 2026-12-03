@@ -8,6 +8,8 @@ export const maxDuration=60;
 const MAX_TOTAL=24*1024*1024;
 const schema={type:'object',additionalProperties:false,required:['findings','missing','conflicts','warnings'],properties:{findings:{type:'array',items:{type:'object',additionalProperties:false,required:['category','value','sourceId','locator','excerpt'],properties:{category:{type:'string',enum:categories},value:{type:'string'},sourceId:{type:'string'},locator:{type:'string'},excerpt:{type:'string'}}}},missing:{type:'array',items:{type:'string'}},conflicts:{type:'array',items:{type:'string'}},warnings:{type:'array',items:{type:'string'}}}};
 export async function POST(req:NextRequest){
+ if(process.env.AI_EXTERNAL_ENABLED!=='true')return NextResponse.json({error:'외부 AI 기능은 비활성화되어 있습니다.'},{status:403});
+
  const fail=(error:string,status:number)=>NextResponse.json({error},{status});
  if(!process.env.OPENAI_API_KEY||!process.env.OPENAI_ANALYSIS_MODEL)return fail('AI 서버 설정이 필요합니다.',503);
  let uid:string;

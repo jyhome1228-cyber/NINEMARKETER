@@ -14,6 +14,20 @@ service cloud.firestore {
       && (!('status' in d) || d.status in ['draft','review'])
       && (!('attachmentNames' in d) || (d.attachmentNames is list && d.attachmentNames.size() <= 100));
    }
+   match /designVersions/{versionId} {
+    allow read, delete: if owner();
+    allow create: if owner() && exists(/databases/$(database)/documents/users/$(uid)/projects/$(id))
+      && request.resource.data.keys().hasAll(['version','id','channel','productId','productUpdatedAt','name','status','createdAt','documents','warnings'])
+      && request.resource.data.keys().hasOnly(['version','id','channel','productId','productUpdatedAt','name','status','createdAt','documents','warnings'])
+      && request.resource.data.version == 1 && request.resource.data.id == versionId
+      && request.resource.data.channel in ['feed','detail']
+      && request.resource.data.productId is string && request.resource.data.productUpdatedAt is string
+      && request.resource.data.name is string && request.resource.data.name.size() <= 100
+      && request.resource.data.status in ['draft','final'] && request.resource.data.createdAt is string
+      && request.resource.data.documents is list && request.resource.data.documents.size() > 0 && request.resource.data.documents.size() <= 100
+      && request.resource.data.warnings is list;
+    allow update: if false;
+   }
    match /data/detail {
     allow read, delete: if owner();
     allow create, update: if owner() && exists(/databases/$(database)/documents/users/$(uid)/projects/$(id))

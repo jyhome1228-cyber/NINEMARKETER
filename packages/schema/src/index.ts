@@ -23,3 +23,5 @@ export * from './feed-engine';
 export * from './detail-engine';
 
 export * from './typography';
+
+export * from './editor';

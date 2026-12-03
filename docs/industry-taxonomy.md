@@ -1,0 +1,2 @@
+# R02 Industry taxonomy
+10 editorial industry groups × 10 product types = 100 categories. Explicit verified category strings are matched by normalized exact alias first, then longest contained alias. Ties and unknown categories require review. Industry-level angles are planning questions, not verified facts or regulatory classifications; no target demographics or product claims are inferred. Marketing panel displays the recommendation and local marketing plan adds review strategies. No external AI calls. Category coverage and runtime/build QA remain pending.

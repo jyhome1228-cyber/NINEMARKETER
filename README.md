@@ -115,7 +115,7 @@ AI 사용량 관리: [docs/ai-usage.md](docs/ai-usage.md). 4개 API 통합 계�
 ## Local-first roadmap
 외부 생성형 AI 없이 기본 제작 기능을 사용하는 브레이머형 구조로 전환합니다. 기존 디자인 엔진은 유지합니다.
 - [x] R01 로컬 규칙 엔진 및 기본 제작 경로 전환
-- [ ] R02 상품 및 산업 분류 데이터베이스
+- [x] R02 상품 및 산업 분류 데이터베이스
 - [ ] R03 소비자 구매 목적 분석
 - [ ] R04 USP 추출
 - [ ] R05 후킹 카피 패턴
@@ -126,3 +126,5 @@ AI 사용량 관리: [docs/ai-usage.md](docs/ai-usage.md). 4개 API 통합 계�
 - [ ] R10 통합 및 QA
 
 [로컬 엔진 명세](docs/local-engine.md). 레거시 외부 AI API는 AI_EXTERNAL_ENABLED=true 설정 전까지 차단하며 기본 UI는 외부 호출을 사용하지 않습니다. R01은 항목명 기반 추출과 초기 카피 패턴이며 PDF/이미지 내용 분석 및 창의적 자유 문장 생성은 미지원. 실제 빌드 미검증.
+
+R02: [산업 분류 명세](docs/industry-taxonomy.md). 10개 산업, 100개 상품 유형, 별칭 기반 분류 및 산업별 기획 체크리스트. 실제 실행 검증 대기.

@@ -52,7 +52,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [x] P18 제공 이미지 업로드 및 원본 배치
 - [x] P19 이미지 라이브러리 및 배치 UX 개선 (AI 이미지 생성 제외)
 - [x] P20 웹 편집기
-- [ ] P21 섹션별 재생성
+- [x] P21 섹션별 재생성
 - [ ] P22 저장 및 버전 관리
 - [ ] P23 PNG/JPG/PDF 출력
 - [ ] P24 Figma 플러그인
@@ -63,7 +63,7 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P20 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P21 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. AI 텍스트/PDF/이미지 분석 코드 추가 (실제 API 검증 필요). Office 문서 분석은 미구현. 첨부 파일 업로드는 Firebase 설정 후 이용 가능.
@@ -97,3 +97,5 @@ AI 분석 설정: [docs/analysis.md](docs/analysis.md).
 P19 이미지 라이브러리: 파일명 검색, 유형 필터, 지연 로딩 썸네일, 직접 선택, 일괄 업로드, 섹션별 배치 코드. 원본 파일 유지. 선택 매핑 영구 저장은 후속 단계. 빌드 및 Firebase 실테스트 대기.
 
 웹 디자인 편집기: [docs/web-editor.md](docs/web-editor.md). 속성 기반 레이어 편집 및 실행 취소, 수정 JSON 출력 코드. 빌드/브라우저 검증 대기.
+
+선택 영역 디벨롭: [docs/section-refinement.md](docs/section-refinement.md). 카피 수정안 및 선택 섹션 레이아웃 비교·적용 코드. 실 API 및 빌드 검증 대기.

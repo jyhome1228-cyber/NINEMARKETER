@@ -8,7 +8,9 @@ import type {ProductData} from '../../../lib/product-data';
 export const runtime='nodejs';export const maxDuration=60;
 const str={type:'string'};const strings={type:'array',items:str};const obj=(properties:Record<string,unknown>)=>({type:'object',additionalProperties:false,required:Object.keys(properties),properties});const arr=(items:unknown)=>({type:'array',items});
 const schema=obj({strategies:arr(obj({title:str,audience:str,angle:str,reason:str})),hooks:arr(obj({headline:str,subline:str,sourceIds:strings})),posts:arr(obj({type:{type:'string',enum:POST_TYPES},headline:str,body:str,footer:str,sourceIds:strings})),missing:strings});
-export async function POST(req:NextRequest){const fail=(error:string,status:number)=>NextResponse.json({error},{status});let uid:string;try{const token=req.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1];if(!token)return fail('로그인이 필요합니다.',401);uid=(await adminServices().auth.verifyIdToken(token,true)).uid;}catch{return fail('인증 실패',401);}
+export async function POST(req:NextRequest){
+ if(process.env.AI_EXTERNAL_ENABLED!=='true')return NextResponse.json({error:'외부 AI 기능은 비활성화되어 있습니다.'},{status:403});
+const fail=(error:string,status:number)=>NextResponse.json({error},{status});let uid:string;try{const token=req.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1];if(!token)return fail('로그인이 필요합니다.',401);uid=(await adminServices().auth.verifyIdToken(token,true)).uid;}catch{return fail('인증 실패',401);}
 let body:any;try{const raw=await req.text();if(raw.length>30000)return fail('입력 한도 초과',413);body=JSON.parse(raw);}catch{return fail('입력 오류',400);}
 if(!body||body.consent!==true||typeof body.projectId!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(body.projectId)||typeof body.productId!=='string')return fail('상품 및 동의를 확인하세요.',400);
 const c=body.campaign as CampaignBrief;if(!c||typeof c.confirmed!=='boolean'||!['title','period','season','offers','events','shipping','notes'].every(k=>typeof (c as any)[k]==='string'&&(c as any)[k].length<=3000))return fail('캠페인 입력 오류',400);

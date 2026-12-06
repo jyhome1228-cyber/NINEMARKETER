@@ -3,3 +3,6 @@ SVG is the default output format in the shared ExportPanel. Existing DesignDocum
 
 ## S02
 Shared styled-text layout measures color/weight spans, preserves UTF-16 range offsets, explicit line breaks, alignment, line height and price strike-through in SVG and raster export. SVG uses nested tspans and live font references; fonts are not embedded or outlined. Preview remains HTML-based, so exact browser/target-app fidelity needs tests. Font substitution is possible. No font downloads or external AI. Outlines deferred pending font licensing and shaping support. Build and application compatibility not verified.
+
+## S03
+Image bytes are signature-checked, decoded for natural dimensions and embedded without re-encoding. Compatible mode defaults to direct PNG/JPEG image elements; compact mode uses one image definition per identical source (SHA-256 when available, same URL otherwise), referenced via use and clipped for cover. Compact mode also allows WebP. Direct mode retains duplicate bytes deliberately for import compatibility; compact use/clip and WebP need target-app tests. No external image URLs; no font embedding. Original bytes retained, display cropping for cover does not modify them. Build and real Figma/Illustrator import pending.

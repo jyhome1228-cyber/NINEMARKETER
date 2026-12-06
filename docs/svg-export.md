@@ -9,3 +9,6 @@ Image bytes are signature-checked, decoded for natural dimensions and embedded w
 
 ## S04
 SVG export scope supports whole documents, immediate child frames of detail documents in original order, and a selected non-root layer from one document. Isolated frames are rebased to (0,0); leaves are wrapped in a transparent frame at their own dimensions. Descendant coordinates and style are preserved; only referenced assets are retained. Parent backgrounds, siblings, root-level overlays, and arbitrary rectangular cropping are not included in isolated exports. Each file is standalone and ordered; batch downloads still use separate browser downloads until S05. Maximum 100 sections, existing byte limits apply. Runtime and import tests pending.
+
+## S05
+Multiple SVG, PNG or JPG files default to one ZIP32 archive; single files default to individual downloads. Users may force ZIP or individual delivery. PDF remains a combined PDF. Paths distinguish detail/full, detail/sections, detail/layers and feed, followed by format. UTF-8 names, CRC32 checksums, ZIP central directory, duplicate/path checks, maximum 1000 entries and 150 MiB including archive overhead. Stored entries (method 0), no DEFLATE compression or extra dependencies. All content remains in browser. No cross-studio campaign collection yet. Build and browser download validation pending.

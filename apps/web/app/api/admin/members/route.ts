@@ -1,0 +1,13 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {requireAdmin,AdminAccessError} from '../../../../lib/server/admin-access';
+import {adminServices} from '../../../../lib/server/admin';
+import {getFirestore,FieldPath} from 'firebase-admin/firestore';
+import type {UserRecord} from 'firebase-admin/auth';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+const headers={'Cache-Control':'private, no-store'};
+const member=(u:UserRecord)=>({uid:u.uid,email:u.email??'',displayName:u.displayName??'',disabled:u.disabled,emailVerified:u.emailVerified,admin:u.customClaims?.admin===true,createdAt:u.metadata.creationTime??'',lastLogin:u.metadata.lastSignInTime??''});
+export async function GET(req:NextRequest){try{await requireAdmin(req);const {auth}=adminServices();const q=req.nextUrl.searchParams;const email=q.get('email')?.trim()??'';const uid=q.get('uid')?.trim()??'';const page=q.get('page')??undefined;const cursor=q.get('cursor')??undefined;
+if(email.length>254||uid.length>128||(uid&&(uid.includes('/')||uid==='.'||uid==='..'))||(page?.length??0)>2048||(cursor?.length??0)>1500||(cursor&&(cursor.includes('/')||cursor==='.'||cursor==='..'))||(email&&uid))return NextResponse.json({error:'검색 조건을 확인하세요.'},{status:400,headers});
+if(uid){const u=await auth.getUser(uid);const collection=getFirestore().collection('users').doc(u.uid).collection('projects');let query=collection.orderBy(FieldPath.documentId()).limit(51);if(cursor)query=query.startAfter(cursor);const [snap,count]=await Promise.all([query.get(),collection.count().get()]);return NextResponse.json({member:member(u),projectCount:count.data().count,projects:snap.docs.slice(0,50).map(d=>({id:d.id,name:typeof d.get('name')==='string'?d.get('name').slice(0,200):'',status:d.get('status')==='review'?'review':'draft',createdAt:typeof d.get('createdAt')==='string'?d.get('createdAt'):'',updatedAt:typeof d.get('updatedAt')==='string'?d.get('updatedAt'):''})),nextCursor:snap.size>50?snap.docs[49].id:null},{headers});}
+if(email){try{const u=await auth.getUserByEmail(email);return NextResponse.json({members:[member(u)],nextPage:null},{headers});}catch(e){if((e as {code?:string}).code==='auth/user-not-found')return NextResponse.json({members:[],nextPage:null},{headers});throw e;}}
+const result=await auth.listUsers(50,page);return NextResponse.json({members:result.users.map(member),nextPage:result.pageToken??null},{headers});}catch(e){if(e instanceof AdminAccessError)return NextResponse.json({error:e.message},{status:e.status,headers});if((e as {code?:string}).code==='auth/user-not-found')return NextResponse.json({error:'회원을 찾을 수 없습니다.'},{status:404,headers});return NextResponse.json({error:'회원 정보를 조회할 수 없습니다.'},{status:503,headers});}}

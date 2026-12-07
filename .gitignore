@@ -5,3 +5,7 @@ dist/
 !.env.example
 *.tsbuildinfo
 .DS_Store
+
+.qa-build/
+playwright-report/
+test-results/

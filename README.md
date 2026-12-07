@@ -59,11 +59,11 @@ Next.js / TypeScript / Firebase / 서버 측 AI API / JSON design schema / Figma
 - [x] P25 편집 가능 레이어 생성
 - [x] P26 기존 Figma 템플릿 활용
 - [x] P27 API 비용 관리
-- [ ] P28 관리자 및 보안
+- [x] P28 관리자 및 보안 (코드 반영, 운영 검증 대기)
 - [ ] P29 실무 테스트 및 QA
 - [ ] P30 베타 공개
 
-현재 상태: P01–P27 코드 반영 (Firebase 설정 및 실제 테스트 대기). 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 실제 빌드 및 배포 미검증. /design-system 공통 UI 샘플 추가.
+현재 상태: P01–P29 주요 코드 반영. 최신 CI #73에서 19종 회귀 테스트, 빌드, Chromium SVG 및 반응형 검증 통과. Firebase 운영 연결, 디자인 프로그램 호환성, 배포는 미검증. 프로젝트 관리 및 브라우저 로컬 저장 추가. Firebase 인증 및 Firestore 연동 코드 추가. 첨부 파일 업로드 및 삭제 코드 추가 (Firebase 설정 필요). 랜딩페이지와 자유 텍스트 입력 화면 추가. 배포 미검증. /design-system 공통 UI 샘플 추가.
 
 ## 로컬 실행
 Node.js 22 이상에서 `npm install`, `npm run dev` 실행. AI 텍스트/PDF/이미지 분석 코드 추가 (실제 API 검증 필요). Office 문서 분석은 미구현. 첨부 파일 업로드는 Firebase 설정 후 이용 가능.
@@ -162,3 +162,6 @@ R06–R09: 자체 문장 조합, 수치·근거 검수 연동, 10개 산업 상�
 
 ### R10-04 build verification
 2026-12-07: GitHub Actions run [#6](https://github.com/jyhome1228-cyber/NINEMARKETER/actions/runs/47724695126) at commit `87c2546a634e58a3a67705f9268bddd4145c5165` passed dependency installation, all nine local regression tests, strict TypeScript checks, and Next.js production build. Browser rendering, real SVG imports, mobile UX and deployment remain unverified. R10 remains open.
+
+### P30 deployment preparation
+[배포 운영 가이드](docs/deployment.md). CI #73 browser and local QA passed; production deployment remains gated by Firebase, dependency security, policy and manual verification.

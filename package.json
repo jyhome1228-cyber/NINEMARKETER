@@ -10,7 +10,8 @@
     "dev": "npm run dev -w @nm/web",
     "build": "npm run build -w @nm/web",
     "typecheck": "npm run typecheck -w @nm/web",
-    "test:local": "tsc -p tests/tsconfig.json && node --test .qa-build/tests/local-engine.test.js"
+    "test:local": "tsc -p tests/tsconfig.json && node --test .qa-build/tests/local-engine.test.js",
+    "start": "npm run start -w @nm/web"
   },
   "engines": {
     "node": ">=22"

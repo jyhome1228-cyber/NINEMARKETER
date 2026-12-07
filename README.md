@@ -159,3 +159,6 @@ S05: 브라우저 자체 ZIP32 묶음 다운로드, UTF-8 파일명·CRC32, 자�
 S06: 단일 디자인 또는 선택 레이어·섹션 SVG 코드 복사 준비 및 클립보드 쓰기, 준비된 파일 다운로드 대체 경로. 20MB 제한, HTTPS 및 브라우저 권한 필요. Figma 직접 붙여넣기 호환성은 S07 검증 대상.
 
 R06–R09: 자체 문장 조합, 수치·근거 검수 연동, 10개 산업 상세페이지 구성, 확인된 행사 유형별 피드 기획 및 순서 정렬 코드 반영. 상세 사용 방법은 구조화된 입력이 없어 자동 생성하지 않음. 실제 빌드 및 디자인 출력 검증 대기.
+
+### R10-04 build verification
+2026-12-07: GitHub Actions run [#6](https://github.com/jyhome1228-cyber/NINEMARKETER/actions/runs/47724695126) at commit `87c2546a634e58a3a67705f9268bddd4145c5165` passed dependency installation, all nine local regression tests, strict TypeScript checks, and Next.js production build. Browser rendering, real SVG imports, mobile UX and deployment remain unverified. R10 remains open.

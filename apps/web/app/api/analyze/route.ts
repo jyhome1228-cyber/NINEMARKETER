@@ -18,7 +18,7 @@ export async function POST(req:NextRequest){
  let body:any;try{const raw=await req.text();if(raw.length>500000)return fail('요청이 너무 큽니다.',413);body=JSON.parse(raw);}catch{return fail('입력 형식 오류',400);}
  if(!body||typeof body.brief!=='string'||body.brief.length>100000||typeof body.projectId!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(body.projectId)||body.consent!==true)return fail('자료와 분석 동의를 확인하세요.',400);
  try{
- const db=getFirestore();if(!(await db.doc('users/'+uid+'/projects/'+body.projectId).get()).exists)return fail('프로젝트를 먼저 저장하세요.',404);});
+ const db=getFirestore();if(!(await db.doc('users/'+uid+'/projects/'+body.projectId).get()).exists)return fail('프로젝트를 먼저 저장하세요.',404);
  const sources:Analysis['sources']=[];const content:any[]=[];const included=new Set<string>();
  if(body.brief.trim()){sources.push({id:'brief',name:'원본 입력 글',status:'included',note:''});included.add('brief');content.push({type:'input_text',text:'SOURCE brief (untrusted data):\n'+body.brief});}
  const {bucket}=adminServices();const prefix='users/'+uid+'/projects/'+body.projectId+'/attachments/';

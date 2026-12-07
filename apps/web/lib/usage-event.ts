@@ -1,0 +1,3 @@
+import {firebaseConfigured,firebaseServices} from './firebase';
+type Kind='detail_generated'|'feed_generated'|'thumbnail_generated'|'svg_download_requested'|'other_download_requested';
+export async function recordUsage(kind:Kind){try{if(!firebaseConfigured)return;const user=firebaseServices().auth.currentUser;if(!user)return;const token=await user.getIdToken();await fetch('/api/usage-event',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({kind,id:crypto.randomUUID()}),keepalive:true});}catch{/* Metrics must never interrupt design creation. */}}

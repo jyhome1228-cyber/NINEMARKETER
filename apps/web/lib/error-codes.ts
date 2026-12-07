@@ -1,0 +1,4 @@
+// Operational counters only. Never send arbitrary messages, stack traces, or customer data.
+export const errorKinds=['image_read_failed','feed_generate_failed','detail_generate_failed','section_generate_failed','export_failed','clipboard_failed','product_save_failed','version_save_failed','version_restore_failed','version_delete_failed','project_save_failed'] as const;
+export type ErrorKind=typeof errorKinds[number];
+export const errorLabels:Record<ErrorKind,string>={image_read_failed:'이미지 읽기',feed_generate_failed:'피드·썸네일 생성',detail_generate_failed:'상세페이지 생성',section_generate_failed:'섹션 수정안 생성',export_failed:'파일 출력',clipboard_failed:'SVG 복사',product_save_failed:'상품 정보 저장',version_save_failed:'시안 저장',version_restore_failed:'시안 복원',version_delete_failed:'시안 삭제',project_save_failed:'프로젝트 저장'};

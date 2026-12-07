@@ -1,6 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
+  match /serviceSettings/{path=**} { allow read, write: if false; }
   // Server Admin SDK only. Client access is forbidden, including admin claims.
   match /serviceMetrics/{path=**} { allow read, write: if false; }
   match /serviceMetricLimits/{path=**} { allow read, write: if false; }

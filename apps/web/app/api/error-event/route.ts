@@ -1,0 +1,8 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {adminServices} from '../../../lib/server/admin';
+import {getFirestore,FieldValue} from 'firebase-admin/firestore';
+import {errorKinds} from '../../../lib/error-codes';
+export const runtime='nodejs';
+const headers={'Cache-Control':'no-store'};
+export async function POST(req:NextRequest){let uid:string;try{const token=req.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1];if(!token)return NextResponse.json({ok:false},{status:401,headers});uid=(await adminServices().auth.verifyIdToken(token,true)).uid;}catch{return NextResponse.json({ok:false},{status:401,headers});}
+try{const raw=await req.text();if(raw.length>512)return NextResponse.json({ok:false},{status:413,headers});const b=JSON.parse(raw);if(!b||!errorKinds.includes(b.kind)||typeof b.id!=='string'||! /^[0-9a-f-]{36}$/i.test(b.id))return NextResponse.json({ok:false},{status:400,headers});const day=new Date(Date.now()+9*3600000).toISOString().slice(0,10);const db=getFirestore();const limit=db.doc('serviceErrorLimits/'+uid+'/days/'+day);const event=limit.collection('events').doc(b.id);const daily=db.doc('serviceErrors/'+day);await db.runTransaction(async tx=>{const [l,e]=await Promise.all([tx.get(limit),tx.get(event)]);if(e.exists||(l.get('count')??0)>=50)return;tx.set(event,{kind:b.kind,createdAt:FieldValue.serverTimestamp()});tx.set(limit,{count:FieldValue.increment(1)},{merge:true});tx.set(daily,{[b.kind]:FieldValue.increment(1),updatedAt:FieldValue.serverTimestamp()},{merge:true});});return NextResponse.json({ok:true},{headers});}catch{return NextResponse.json({ok:false},{status:503,headers});}}

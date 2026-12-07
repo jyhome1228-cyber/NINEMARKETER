@@ -1,6 +1,12 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
+  // Server Admin SDK only. Client access is forbidden, including admin claims.
+  match /serviceMetrics/{path=**} { allow read, write: if false; }
+  match /serviceMetricLimits/{path=**} { allow read, write: if false; }
+  match /serviceErrors/{path=**} { allow read, write: if false; }
+  match /serviceErrorLimits/{path=**} { allow read, write: if false; }
+  match /aiUsage/{path=**} { allow read, write: if false; }
   match /users/{uid}/projects/{id} {
    function owner() { return request.auth != null && request.auth.uid == uid; }
    function valid() {
@@ -53,7 +59,7 @@ service cloud.firestore {
    }
    match /data/product {
     allow read, delete: if owner();
-    allow create, update: if owner() && request.resource.data.keys().hasOnly(['version','products','rows','options','copyMode','analysis','updatedAt'])
+    allow create, update: if owner() && exists(/databases/$(database)/documents/users/$(uid)/projects/$(id)) && request.resource.data.keys().hasOnly(['version','products','rows','options','copyMode','analysis','updatedAt'])
       && request.resource.data.version == 1
       && request.resource.data.products is list && request.resource.data.products.size() > 0 && request.resource.data.products.size() <= 30
       && request.resource.data.rows is list && request.resource.data.rows.size() <= 300

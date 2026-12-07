@@ -4,7 +4,23 @@ service firebase.storage {
   match /users/{uid}/projects/{projectId}/attachments/{fileId} {
    function owner(){return request.auth != null && request.auth.uid == uid;}
    allow read, delete: if owner();
-   allow create: if owner() && request.resource.size > 0 && request.resource.size <= 20 * 1024 * 1024
+   allow create: if owner() && projectId.matches('^[a-zA-Z0-9_-]{1,100} > 0 && request.resource.size <= 20 * 1024 * 1024
+    && request.resource.contentType in ['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.presentationml.presentation','text/plain','image/png','image/jpeg','image/webp']
+    && request.resource.metadata.originalName is string && request.resource.metadata.originalName.size() <= 255
+    && request.resource.metadata.kind in ['reference','product','logo','document','gift','background','lifestyle','ingredient','usage'];
+   allow update: if false;
+  }
+ }
+}
+) && fileId.matches('^[a-zA-Z0-9_-]{1,100} > 0 && request.resource.size <= 20 * 1024 * 1024
+    && request.resource.contentType in ['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.presentationml.presentation','text/plain','image/png','image/jpeg','image/webp']
+    && request.resource.metadata.originalName is string && request.resource.metadata.originalName.size() <= 255
+    && request.resource.metadata.kind in ['reference','product','logo','document','gift','background','lifestyle','ingredient','usage'];
+   allow update: if false;
+  }
+ }
+}
+) && request.resource.size > 0 && request.resource.size <= 20 * 1024 * 1024
     && request.resource.contentType in ['application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.openxmlformats-officedocument.presentationml.presentation','text/plain','image/png','image/jpeg','image/webp']
     && request.resource.metadata.originalName is string && request.resource.metadata.originalName.size() <= 255
     && request.resource.metadata.kind in ['reference','product','logo','document','gift','background','lifestyle','ingredient','usage'];
